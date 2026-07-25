@@ -57,7 +57,7 @@ export default function Game({start, end, setPage, shortestPath}:
         }
     }, [connections, setPage, end.id, shortestPath])
 
-    return <div className="h-screen overflow-scroll max-w-3xl w-full scrollbar-none">
+    return <div className="h-screen overflow-scroll max-w-3xl md:w-full w-sm scrollbar-none">
         <h2 className="pt-6 px-2 text-start">
             From <EntryInline entry={start}/> to <EntryInline entry={end}/>
         </h2>

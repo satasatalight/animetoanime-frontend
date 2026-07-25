@@ -36,10 +36,10 @@ export default function Home({setPage}: {setPage: React.Dispatch<SetStateAction<
     return (
         <>
             <h1 className=''>Anime to Anime</h1>
-            <h3>Find the shortest path between these two anime via their staff and voice actors</h3>
-            <div className='grid grid-cols-3 pt-10 pb-5 mx-20'>
+            <h3 className="mx-5">Find the shortest path between these two anime via their staff and voice actors</h3>
+            <div className='grid grid-cols-3 pt-10 pb-5 mx-5 md:mx-20'>
                 <EntryCard entry={dailyData.anime1}/>
-                <div className='align-middle my-auto text-6xl'>➡️</div>
+                <div className='align-middle my-auto text-4xl md:text-6xl'>➡️</div>
                 <EntryCard entry={dailyData.anime2}/>
             </div>
             <button 

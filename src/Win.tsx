@@ -9,8 +9,8 @@ export default function Win({connections, shortestPath}:
     const [shortestPathSuffix, setShortestPathSuffix] = useState("hidden");
     const [copyIcon, setCopyIcon] = useState(ClipboardEmpty);
     
-    return <div className="text-white bg-black/75 p-5 rounded-3xl">
-        <p className="py-2 max-w-lg leading-11 max-h-50 overflow-scroll">
+    return <div className="text-white bg-black/75 p-5 rounded-3xl mx-3">
+        <p className="py-2 max-w-lg leading-11 max-h-100 md:max-h-50 overflow-scroll">
             {connections.map((c) => <><EntryInline key={c.id} entry={c}/>➡️</>)}
         </p>
 

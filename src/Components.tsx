@@ -4,7 +4,7 @@ import LoadingIcon from "./assets/3-dots-rotate.svg";
 export function EntryCard({entry} : {entry: Entry}){
     return (
         <div className="flex-col outline-white outline-2 outline-offset-2 bg-slate-900 rounded-lg overflow-hidden drop-shadow-lg">
-            <img className="min-w-2xs" src={entry.imageUrl}/>
+            <img className="md:w-2xs" src={entry.imageUrl}/>
             <h4 className="my-1">{entry.name}</h4>
         </div>
     );
