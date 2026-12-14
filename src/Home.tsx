@@ -2,6 +2,7 @@ import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { EntryCard } from "./Components";
 import Game from "./Game";
 import { Anime, DailyData, placeHolderAnime } from "./Types";
+import axios from "axios";
 
 export default function Home({setPage}: {setPage: React.Dispatch<SetStateAction<React.JSX.Element>>}){
     // initialize and type placeholder daily data
@@ -18,16 +19,15 @@ export default function Home({setPage}: {setPage: React.Dispatch<SetStateAction<
         const y = today.getFullYear();
 
         //const response = await fetch(`http://localhost:8080/getDailyGame?date=${y}-${m}-${d}`);
-        const response = await fetch(`https://anime-to-anime-backend-60b3af0c7546.herokuapp.com/getDailyGame?date=${y}-${m}-${d}`);
-        //const response = await fetch(`https://anime-to-anime-backend-60b3af0c7546.herokuapp.com/getDailyGame?date=2026-07-16`);
+        const response = await axios.get(`https://anime-to-anime-backend-60b3af0c7546.herokuapp.com/getDailyGame?date=${y}-${m}-${d}`);
 
         if(response != null){
-            const json = await response.json();
+            const data = await response.data;
             setDailyData(new DailyData(
-                json.name, 
-                new Anime(json.anime1.name, json.anime1.imageUrl, json.anime1.id, json.anime1.role),
-                new Anime(json.anime2.name, json.anime2.imageUrl, json.anime2.id, json.anime2.role),
-                json.shortestPath
+                data.name, 
+                new Anime(data.anime1.name, data.anime1.imageUrl, data.anime1.id, data.anime1.role),
+                new Anime(data.anime2.name, data.anime2.imageUrl, data.anime2.id, data.anime2.role),
+                data.shortestPath
             ));
             setInit(true);
         }

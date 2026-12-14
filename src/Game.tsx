@@ -3,6 +3,7 @@ import { Anime, Staff, VoiceActor } from "./Types";
 import { EntryInline, EntryListView, LoadingEntryList } from "./Components";
 import Win from "./Win";
 import confetti from "canvas-confetti";
+import axios from "axios";
 
 export default function Game({start, end, setPage, shortestPath}: 
     {start: Anime, end: Anime, setPage: React.Dispatch<React.SetStateAction<React.JSX.Element>>, shortestPath: Array<Anime | Staff>}){
@@ -102,12 +103,12 @@ async function getEntryList(entry: (Anime | Staff)){
         //endpoint = "http://localhost:8080/getAnimeStaff?id=";
         endpoint = "https://anime-to-anime-backend-60b3af0c7546.herokuapp.com/getAnimeStaff?id=";
 
-    const response = await fetch(endpoint + entry.id);
-    const json = await response.json()
+    const response = await axios.get(endpoint + entry.id);
+    const data = await response.data;
     const list: Array<Anime | Staff | VoiceActor> = []
 
     // properly cast each list object to their respective class for correct type guarding
-    for(const [_key, v] of Object.entries(json)){
+    for(const [_key, v] of Object.entries(data)){
         if('characters' in (v as object)){
             const value: VoiceActor = v as VoiceActor;
             list.push(new VoiceActor(
