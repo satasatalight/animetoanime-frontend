@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Anime, Staff, VoiceActor } from "./Types";
-import { EntryInline, EntryListView, LoadingEntryList } from "./Components";
+import { EntryInline, EntryListView, EntryTopLine, LoadingEntryList } from "./Components";
 import Win from "./Win";
 import confetti from "canvas-confetti";
 import axios from "axios";
+import { ArrowRightIcon } from "@heroicons/react/16/solid";
 
 export default function Game({start, end, setPage, shortestPath}: 
     {start: Anime, end: Anime, setPage: React.Dispatch<React.SetStateAction<React.JSX.Element>>, shortestPath: Array<Anime | Staff>}){
@@ -59,14 +60,21 @@ export default function Game({start, end, setPage, shortestPath}:
     }, [connections, setPage, end.id, shortestPath])
 
     return <div className="h-screen overflow-scroll max-w-3xl md:w-full w-sm scrollbar-none">
-        <h2 className="pt-6 px-2 text-start">
-            From <EntryInline entry={start}/> to <EntryInline entry={end}/>
+        <h2 className="h-auto pt-6 px-2 text-white text-start content-center grid grid-cols-3">
+            <EntryTopLine entry={start}/>
+            <div className="m-auto grow">
+                <ArrowRightIcon className="size-8 fill-white text-center"/>
+            </div>
+            <EntryTopLine entry={end}/>
         </h2>
 
-        <div className="text-start mx-2 mt-7 flexbox text-white sticky top-0 bg-black/75 rounded-lg p-2 z-1">
+        <div className="text-start mx-2 mt-7 text-white sticky top-0 bg-black/75 rounded-lg p-2 z-1">
             <p className="pb-3 px-2 max-h-30 overflow-scroll">
-                {connections.map((connection) => {
-                    return <><EntryInline key={connection.id} entry={connection}/>➡️</>
+                {connections.map((connection, index) => {
+                    return <>
+                        <EntryInline key={connection.id} entry={connection}/>
+                        {index != connections.length - 1 && <ArrowRightIcon className="inline mx-2 size-8 fill-white"/>}
+                    </>
                 })}
             </p>
 

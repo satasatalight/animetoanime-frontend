@@ -23,7 +23,7 @@ export function EntryListView({entry, hook}:
         <button type="button" className="flex h-40 w-full overflow-hidden outline-white outline-2 outline-offset-2 bg-slate-900 hover:bg-slate-600 rounded-lg cursor-pointer hover:drop-shadow-md/75 drop-shadow-white" onClick={() => hook(entry)}>
             <img className="h-full min-h-full w-30 object-cover" src={entry.imageUrl}/>
             <div className="text-start m-2 grow">
-                <h2>{entry.name}</h2>
+                <h2 className="text-white text-lg">{entry.name}</h2>
                 <h3>
                     {subtitle.map((position) => {
                         return <p className="italic" key={position}>{position}<br/></p>;
@@ -39,6 +39,15 @@ export function EntryInline({entry}: {entry: Entry}){
         <img className="inline me-1 mb-1 rounded-full aspect-1/1 object-cover max-h-8" src={entry.imageUrl}/>
         {entry.name}
     </>;
+}
+
+export function EntryTopLine({entry}: {entry: Entry}){
+    return <div className="flex">
+        <img className="me-1 rounded-full aspect-1/1 object-cover h-12" src={entry.imageUrl}/>
+        <div className="ms-2">
+            {entry.name}
+        </div>
+    </div>;
 }
 
 export function LoadingEntryList({entryList}: {entryList: Array<Entry>}){
