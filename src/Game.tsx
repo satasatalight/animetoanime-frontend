@@ -12,12 +12,12 @@ export default function Game({start, end, setPage, shortestPath}:
 
     // list of user-made connections to final entry
     const [connections, setConnections]:
-        [connections: Array<Anime | Staff>, setConnections: React.Dispatch<React.SetStateAction<any>>]
+        [connections: Array<Anime | Staff>, setConnections: React.Dispatch<React.SetStateAction<Array<Anime | Staff>>>]
             = useState([]);
 
     // list of entries pulled from api
     const [entryList, setEntryList]: 
-        [entryList: Array<Anime | Staff | VoiceActor>, setEntryList: React.Dispatch<React.SetStateAction<any>>] 
+        [entryList: Array<Anime | Staff | VoiceActor>, setEntryList: React.Dispatch<React.SetStateAction<Array<Anime | Staff>>>] 
             = useState([]);
     
     // user search value
