@@ -58,7 +58,7 @@ export default function Home({setPage}: {setPage: React.Dispatch<SetStateAction<
                 type="button" 
                 onClick={() => {
                     if(init)
-                        setPage(<Game start={start} end={end}
+                        setPage(<Game initStart={start} initEnd={end}
                             setPage={setPage} shortestPath={dailyData.shortestPath}/>);
                 }} 
                 className='mx-auto rounded-md bg-teal-500 px-4 py-3 text-white hover:bg-teal-400 w-3xs text-center mt-5 cursor-pointer'

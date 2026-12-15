@@ -6,10 +6,13 @@ import confetti from "canvas-confetti";
 import axios from "axios";
 import { ArrowRightIcon } from "@heroicons/react/16/solid";
 
-export default function Game({start, end, setPage, shortestPath}: 
-    {start: Anime, end: Anime, setPage: React.Dispatch<React.SetStateAction<React.JSX.Element>>, shortestPath: Array<Anime | Staff>}){
+export default function Game({initStart, initEnd, setPage, shortestPath}: 
+    {initStart: Anime, initEnd: Anime, setPage: React.Dispatch<React.SetStateAction<React.JSX.Element>>, shortestPath: Array<Anime | Staff>}){
     // current entry
-    const [current, setCurrent] = useState(start);
+    const [current, setCurrent] = useState(initStart);
+
+    const [start, setStart] = useState(initStart);
+    const [end, setEnd] = useState(initEnd);
 
     // list of user-made connections to final entry
     const [connections, setConnections]:
@@ -45,25 +48,43 @@ export default function Game({start, end, setPage, shortestPath}:
     }, [entryList, searchVal]);
 
     // call api and update connections on new entry
-    useEffect(() => { const a = async () => {
+    useEffect(() => { 
         setEntryList([]);
         setConnections((c: Array<Anime | Staff>) => [...c, current]);
-        setEntryList(await getEntryList(current as (Anime | Staff)));
-    }; a();}, [current]);
+        getEntryList(current as (Anime | Staff)).then((res) => {
+            setEntryList(res);
+        });
+    }, [current]);
 
     // check for win condition
     useEffect(() => {
-        if(connections.length > 0 && connections[connections.length - 1].id == end.id){
+        if(connections.length > 1 && connections[connections.length - 1].id == end.id){
             setPage(<Win connections={connections} shortestPath={shortestPath}/>);
             confetti({particleCount: 300, spread: 200});
         }
-    }, [connections, setPage, end.id, shortestPath])
+    }, [connections, setPage, end.id, shortestPath]);
+
+    function swapAnime() {
+        // swap anime
+        const temp = start;
+        setStart(end);
+        setEnd(temp);
+
+        // set current
+        setCurrent(end);
+
+        // reset connections
+        setConnections([end]);
+    }
 
     return <div className="h-screen overflow-scroll max-w-3xl md:w-full w-sm scrollbar-none">
         <h2 className="h-auto pt-6 px-2 text-white text-start content-center grid grid-cols-3">
             <EntryTopLine entry={start}/>
             <div className="m-auto grow">
-                <ArrowRightIcon className="size-8 fill-white text-center"/>
+                <ArrowRightIcon 
+                    className="size-8 fill-white text-center cursor-pointer rotate-0 hover:rotate-180 transition-all duration-750"
+                    onClick={swapAnime}
+                />
             </div>
             <EntryTopLine entry={end}/>
         </h2>
