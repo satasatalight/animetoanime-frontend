@@ -3,15 +3,19 @@ import { EntryCard } from "./Components";
 import Game from "./Game";
 import { Anime, DailyData, placeHolderAnime } from "./Types";
 import axios from "axios";
+import { ArrowRightIcon } from "@heroicons/react/16/solid";
 
 export default function Home({setPage}: {setPage: React.Dispatch<SetStateAction<React.JSX.Element>>}){
     // initialize and type placeholder daily data
+    const [start, setStart] = useState(placeHolderAnime);
+    const [end, setEnd] = useState(placeHolderAnime);
+
     const [dailyData, setDailyData]: 
         [dailyData: DailyData, setDailyData: Dispatch<DailyData>] = 
-        useState(new DailyData("Loading Game...", placeHolderAnime, placeHolderAnime, []));
+        useState(new DailyData("Loading Game...", start, end, []));
     
     const [init, setInit] = useState(false);
-    
+
     useEffect(() => { const a = async () => {
         const today = new Date();
         const d = String(today.getDate()).padStart(2, '0');
@@ -23,30 +27,38 @@ export default function Home({setPage}: {setPage: React.Dispatch<SetStateAction<
 
         if(response != null){
             const data = await response.data;
-            setDailyData(new DailyData(
-                data.name, 
-                new Anime(data.anime1.name, data.anime1.imageUrl, data.anime1.id, data.anime1.role),
-                new Anime(data.anime2.name, data.anime2.imageUrl, data.anime2.id, data.anime2.role),
-                data.shortestPath
-            ));
+
+            setStart(new Anime(data.anime1.name, data.anime1.imageUrl, data.anime1.id, data.anime1.role));
+            setEnd(new Anime(data.anime2.name, data.anime2.imageUrl, data.anime2.id, data.anime2.role));
+
+            setDailyData(new DailyData(data.name, start, end, data.shortestPath));
             setInit(true);
         }
-    }; a();}, [setDailyData])
+    }; a();}, []);
+
+    function swapAnime() {
+        // swap anime
+        const temp = start;
+        setStart(end);
+        setEnd(temp);
+    }
 
     return (
         <>
             <h1 className=''>Anime to Anime</h1>
             <h3 className="mx-5">Find the shortest path between these two anime via their staff and voice actors</h3>
             <div className='grid grid-cols-3 pt-10 pb-5 mx-5 md:mx-20'>
-                <EntryCard entry={dailyData.anime1}/>
-                <div className='align-middle my-auto text-4xl md:text-6xl'>➡️</div>
-                <EntryCard entry={dailyData.anime2}/>
+                <EntryCard entry={start}/>
+                <div className='align-middle my-auto cursor-pointer rotate-0 hover:rotate-180 transition-all duration-750' onClick={swapAnime}>
+                    <ArrowRightIcon/>
+                </div>
+                <EntryCard entry={end}/>
             </div>
             <button 
                 type="button" 
                 onClick={() => {
                     if(init)
-                        setPage(<Game start={dailyData.anime1} end={dailyData.anime2}
+                        setPage(<Game start={start} end={end}
                             setPage={setPage} shortestPath={dailyData.shortestPath}/>);
                 }} 
                 className='mx-auto rounded-md bg-teal-500 px-4 py-3 text-white hover:bg-teal-400 w-3xs text-center mt-5 cursor-pointer'
