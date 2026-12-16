@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from "@heroicons/react/16/solid";
 import { Anime, Entry, Staff } from "./Types";
 import LoadingIcon from "./assets/3-dots-rotate.svg";
 
@@ -58,4 +59,15 @@ export function LoadingEntryList({entryList}: {entryList: Array<Entry>}){
         Loading
         <img className="inline invert mx-2" src={LoadingIcon}/>
     </div>;
+}
+
+export function ViewConnections({connections}: {connections: Array<Entry>}) {
+    return <>
+        {connections.map((connection, index) => {
+            return <>
+                <EntryInline key={connection.id} entry={connection}/>
+                {index != connections.length - 1 && <ArrowRightIcon className="inline mx-2 size-8 fill-white"/>}
+            </>
+        })}
+    </>;
 }

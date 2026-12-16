@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Anime, Staff, VoiceActor } from "./Types";
-import { EntryInline, EntryListView, EntryTopLine, LoadingEntryList } from "./Components";
+import { EntryListView, EntryTopLine, LoadingEntryList, ViewConnections } from "./Components";
 import Win from "./Win";
 import confetti from "canvas-confetti";
 import axios from "axios";
@@ -11,18 +11,15 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
     // current entry
     const [current, setCurrent] = useState(initStart);
 
+    // current start and end points
     const [start, setStart] = useState(initStart);
     const [end, setEnd] = useState(initEnd);
 
     // list of user-made connections to final entry
-    const [connections, setConnections]:
-        [connections: Array<Anime | Staff>, setConnections: React.Dispatch<React.SetStateAction<Array<Anime | Staff>>>]
-            = useState([]);
+    const [connections, setConnections] = useState<Array<Anime | Staff>>([]);
 
     // list of entries pulled from api
-    const [entryList, setEntryList]: 
-        [entryList: Array<Anime | Staff | VoiceActor>, setEntryList: React.Dispatch<React.SetStateAction<Array<Anime | Staff>>>] 
-            = useState([]);
+    const [entryList, setEntryList] = useState<Array<Anime | Staff | VoiceActor>>([]);
     
     // user search value
     const [searchVal, setSearchVal] = useState("");
@@ -49,6 +46,7 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
 
     // call api and update connections on new entry
     useEffect(() => { 
+
         setEntryList([]);
         setConnections((c: Array<Anime | Staff>) => [...c, current]);
         getEntryList(current as (Anime | Staff)).then((res) => {
@@ -91,12 +89,7 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
 
         <div className="text-start mx-2 mt-7 text-white sticky top-0 bg-black/75 rounded-lg p-2 z-1">
             <p className="pb-3 px-2 max-h-30 overflow-scroll">
-                {connections.map((connection, index) => {
-                    return <>
-                        <EntryInline key={connection.id} entry={connection}/>
-                        {index != connections.length - 1 && <ArrowRightIcon className="inline mx-2 size-8 fill-white"/>}
-                    </>
-                })}
+                <ViewConnections connections={connections}/>
             </p>
 
             <hr className="mx-2"/>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { EntryInline } from "./Components";
+import { ViewConnections } from "./Components";
 import type { Anime, Entry, Staff } from "./Types";
 import ClipboardCheck from "./assets/clipboard2-check-fill.svg";
 import ClipboardEmpty from "./assets/clipboard.svg";
@@ -11,7 +11,7 @@ export default function Win({connections, shortestPath}:
     
     return <div className="text-white bg-black/75 p-5 rounded-3xl mx-3">
         <p className="py-2 max-w-lg leading-11 max-h-100 md:max-h-50 overflow-scroll">
-            {connections.map((c) => <><EntryInline key={c.id} entry={c}/>➡️</>)}
+            <ViewConnections connections={connections}/>
         </p>
 
         <hr className="py-2"/>
@@ -39,7 +39,7 @@ export default function Win({connections, shortestPath}:
                 📏 Length: {shortestPath.length - 1}
                 <hr className="py-2"/>
                 <p className="max-h-50 overflow-scroll">
-                    {shortestPath.map((c) => <><EntryInline key={c.id} entry={c}/>➡️</>)}
+                    <ViewConnections connections={shortestPath}/>
                 </p>
             </div>
         </div>
