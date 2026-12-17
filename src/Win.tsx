@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { ViewConnections } from "./Components";
 import type { Anime, Entry, Staff } from "./Types";
-import ClipboardCheck from "./assets/clipboard2-check-fill.svg";
-import ClipboardEmpty from "./assets/clipboard.svg";
+import { ChevronDownIcon, ClipboardDocumentCheckIcon, ClipboardDocumentIcon, LinkIcon } from "@heroicons/react/16/solid";
 
 export default function Win({connections, shortestPath}: 
     {connections: Array<Entry>, shortestPath: Array<Anime | Staff>}){
     const [shortestPathSuffix, setShortestPathSuffix] = useState("hidden");
-    const [copyIcon, setCopyIcon] = useState(ClipboardEmpty);
+    const [copyIcon, setCopyIcon] = useState(<ClipboardDocumentIcon className="inline size-6 me-1 mb-1"/>);
     
     return <div className="text-white bg-black/75 p-5 rounded-3xl mx-3">
         <p className="py-2 max-w-lg leading-11 max-h-100 md:max-h-50 overflow-scroll">
@@ -20,23 +19,21 @@ export default function Win({connections, shortestPath}:
             You Made it in {connections.length - 1}!
         </h1>
 
-        <div>
-            <button 
-                className="mx-auto rounded-md bg-teal-500 px-4 py-3 text-white hover:bg-teal-400 w-3xs text-center my-3 cursor-pointer"
-                onClick={() => copyToClipboard(connections, setCopyIcon)}
-            >
-                <img className="inline invert mx-2 mb-1" src={copyIcon}/>
-                Share Score
-            </button>
-        </div>
+        <button 
+            className="mx-auto rounded-md bg-teal-500 px-4 py-3 text-white hover:bg-teal-400 w-3xs text-center my-3 cursor-pointer"
+            onClick={() => copyToClipboard(connections, setCopyIcon)}
+        >
+            {copyIcon}
+            Share Score
+        </button>
 
         <div className="py-2 text-start">
-            <button className="cursor-pointer" onClick={() => 
-                setShortestPathSuffix(shortestPathSuffix == "hidden" ? "cropIn" : "hidden")}>
-                Show Shortest Path:🔻
+            <button className="cursor-pointer group" onClick={() => setShortestPathSuffix(shortestPathSuffix == "hidden" ? "cropIn" : "hidden")}>
+                Show Shortest Path: 
+                <ChevronDownIcon className="inline size-6 rotate-0 group-hover:rotate-180 transition-all duration-750"/>
             </button>
             <div className={`max-w-lg leading-11 ${shortestPathSuffix}`}>
-                📏 Length: {shortestPath.length - 1}
+                <LinkIcon className="inline size-6 mb-1"/> Length: {shortestPath.length - 1}
                 <hr className="py-2"/>
                 <p className="max-h-50 overflow-scroll">
                     <ViewConnections connections={shortestPath}/>
@@ -46,7 +43,7 @@ export default function Win({connections, shortestPath}:
     </div>;
 }
 
-function copyToClipboard(connections: Array<Entry>, setIcon: React.Dispatch<React.SetStateAction<string>>){
+function copyToClipboard(connections: Array<Entry>, setIcon: React.Dispatch<React.JSX.Element>){
     let copy = "";
 
     copy += `I completed today's Anime to Anime in ${connections.length - 1} connections!\n\n`;
@@ -71,8 +68,8 @@ function copyToClipboard(connections: Array<Entry>, setIcon: React.Dispatch<Reac
 
     navigator.clipboard.writeText(copy);
 
-    setIcon(ClipboardCheck);
-    setTimeout(() => setIcon(ClipboardEmpty), 500);
+    setIcon(<ClipboardDocumentCheckIcon className="inline size-6 me-1 mb-1"/>);
+    setTimeout(() => setIcon(<ClipboardDocumentIcon className="inline size-6 me-1 mb-1"/>), 500);
 }
 
 function cutOffString(s: string){
