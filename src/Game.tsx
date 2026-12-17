@@ -53,19 +53,17 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
     }, [connections, setPage, end.id, shortestPath]);
 
     function swapAnime() {
-        // set current
-        currentEntry.current = end;
-
         // reset connections
-        setConnections([end]);
+        setConnections([]);
 
         // update entry
         changeEntry(end);
 
         // swap anime
-        const temp = start;
-        setStart(end);
-        setEnd(temp);
+        const tempStart = start;
+        const tempEnd = end;
+        setStart(tempEnd);
+        setEnd(tempStart);
     }
 
     // call api and update connections on new entry
