@@ -11,8 +11,12 @@ export function EntryCard({entry} : {entry: Entry}){
     );
 }
 
-export function EntryListView({entry, hook}: 
-    {entry: Anime | Staff, hook: React.Dispatch<React.SetStateAction<Anime | Staff>>}){
+type ChangeEntryFunction = {
+    (newEntry: Entry): void;
+}
+
+export function EntryListView({entry, changeEntry}: 
+    {entry: Anime | Staff, changeEntry: ChangeEntryFunction}){
     let subtitle: Array<string>;
 
     if(entry instanceof Anime)
@@ -21,7 +25,11 @@ export function EntryListView({entry, hook}:
         subtitle = entry.positions;
 
     return (
-        <button type="button" className="flex h-40 w-full overflow-hidden outline-white outline-2 outline-offset-2 bg-slate-900 hover:bg-slate-600 rounded-lg cursor-pointer hover:drop-shadow-md/75 drop-shadow-white" onClick={() => hook(entry)}>
+        <button 
+            type="button" 
+            className="flex h-40 w-full overflow-hidden outline-white outline-2 outline-offset-2 bg-slate-900 hover:bg-slate-600 rounded-lg cursor-pointer hover:drop-shadow-md/75 drop-shadow-white" 
+            onClick={() => changeEntry(entry)}
+        >
             <img className="h-full min-h-full w-30 object-cover" src={entry.imageUrl}/>
             <div className="text-start m-2 grow">
                 <h2 className="text-white text-lg">{entry.name}</h2>

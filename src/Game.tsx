@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { Anime, Staff, VoiceActor } from "./Types";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Anime, Entry, Staff, VoiceActor } from "./Types";
 import { EntryListView, EntryTopLine, LoadingEntryList, ViewConnections } from "./Components";
 import Win from "./Win";
 import confetti from "canvas-confetti";
@@ -9,14 +9,14 @@ import { ArrowRightIcon } from "@heroicons/react/16/solid";
 export default function Game({initStart, initEnd, setPage, shortestPath}: 
     {initStart: Anime, initEnd: Anime, setPage: React.Dispatch<React.SetStateAction<React.JSX.Element>>, shortestPath: Array<Anime | Staff>}){
     // current entry
-    const [current, setCurrent] = useState(initStart);
+    const currentEntry = useRef<Entry>(null);
 
     // current start and end points
     const [start, setStart] = useState(initStart);
     const [end, setEnd] = useState(initEnd);
 
     // list of user-made connections to final entry
-    const [connections, setConnections] = useState<Array<Anime | Staff>>([]);
+    const [connections, setConnections] = useState<Array<Entry>>([]);
 
     // list of entries pulled from api
     const [entryList, setEntryList] = useState<Array<Anime | Staff | VoiceActor>>([]);
@@ -44,16 +44,6 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
 
     }, [entryList, searchVal]);
 
-    // call api and update connections on new entry
-    useEffect(() => { 
-
-        setEntryList([]);
-        setConnections((c: Array<Anime | Staff>) => [...c, current]);
-        getEntryList(current as (Anime | Staff)).then((res) => {
-            setEntryList(res);
-        });
-    }, [current]);
-
     // check for win condition
     useEffect(() => {
         if(connections.length > 1 && connections[connections.length - 1].id == end.id){
@@ -63,17 +53,33 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
     }, [connections, setPage, end.id, shortestPath]);
 
     function swapAnime() {
+        // set current
+        currentEntry.current = end;
+
+        // reset connections
+        setConnections([end]);
+
+        // update entry
+        changeEntry(end);
+
         // swap anime
         const temp = start;
         setStart(end);
         setEnd(temp);
-
-        // set current
-        setCurrent(end);
-
-        // reset connections
-        setConnections([end]);
     }
+
+    // call api and update connections on new entry
+    function changeEntry(newEntry: Entry) {
+        currentEntry.current = newEntry;
+        setEntryList([]);
+        setConnections((c: Array<Entry>) => [...c, newEntry]);
+        getEntryList(newEntry as (Anime | Staff)).then((res) => {
+            setEntryList(res);
+        });
+    }
+
+    // initalize first entry
+    useEffect(() => changeEntry(initStart), []);
 
     return <div className="h-screen overflow-scroll max-w-3xl md:w-full w-sm scrollbar-none">
         <h2 className="h-auto pt-6 px-2 text-white text-start content-center grid grid-cols-3">
@@ -107,7 +113,7 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
             <LoadingEntryList entryList={entryList}/>
             <div className="grid grid-row gap-y-4 w-full pb-10">
                 {filteredEntryList.map((next : Anime | Staff | VoiceActor) => {
-                    return <EntryListView key={next.id} entry={next} hook={setCurrent as React.Dispatch<React.SetStateAction<Anime | Staff>>}/>
+                    return <EntryListView key={next.id} entry={next} changeEntry={changeEntry}/>
                 })}
             </div>
         </div>

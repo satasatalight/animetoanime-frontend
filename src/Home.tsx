@@ -34,7 +34,7 @@ export default function Home({setPage}: {setPage: React.Dispatch<SetStateAction<
             setDailyData(new DailyData(data.name, start, end, data.shortestPath));
             setInit(true);
         }
-    }; a();}, []);
+    }; a();});
 
     function swapAnime() {
         // swap anime

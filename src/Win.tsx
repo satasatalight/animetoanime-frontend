@@ -5,7 +5,7 @@ import ClipboardCheck from "./assets/clipboard2-check-fill.svg";
 import ClipboardEmpty from "./assets/clipboard.svg";
 
 export default function Win({connections, shortestPath}: 
-    {connections: Array<Anime | Staff>, shortestPath: Array<Anime | Staff>}){
+    {connections: Array<Entry>, shortestPath: Array<Anime | Staff>}){
     const [shortestPathSuffix, setShortestPathSuffix] = useState("hidden");
     const [copyIcon, setCopyIcon] = useState(ClipboardEmpty);
     
