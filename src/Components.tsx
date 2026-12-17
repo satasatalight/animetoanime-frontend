@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from "@heroicons/react/16/solid";
 import { Anime, Entry, Staff } from "./Types";
 import LoadingIcon from "./assets/3-dots-rotate.svg";
 
@@ -10,8 +11,12 @@ export function EntryCard({entry} : {entry: Entry}){
     );
 }
 
-export function EntryListView({entry, hook}: 
-    {entry: Anime | Staff, hook: React.Dispatch<React.SetStateAction<Anime | Staff>>}){
+type ChangeEntryFunction = {
+    (newEntry: Entry): void;
+}
+
+export function EntryListView({entry, changeEntry}: 
+    {entry: Anime | Staff, changeEntry: ChangeEntryFunction}){
     let subtitle: Array<string>;
 
     if(entry instanceof Anime)
@@ -20,10 +25,14 @@ export function EntryListView({entry, hook}:
         subtitle = entry.positions;
 
     return (
-        <button type="button" className="flex h-40 w-full overflow-hidden outline-white outline-2 outline-offset-2 bg-slate-900 hover:bg-slate-600 rounded-lg cursor-pointer hover:drop-shadow-md/75 drop-shadow-white" onClick={() => hook(entry)}>
+        <button 
+            type="button" 
+            className="flex h-40 w-full overflow-hidden outline-white outline-2 outline-offset-2 bg-slate-900 hover:bg-slate-600 rounded-lg cursor-pointer hover:drop-shadow-md/75 drop-shadow-white" 
+            onClick={() => changeEntry(entry)}
+        >
             <img className="h-full min-h-full w-30 object-cover" src={entry.imageUrl}/>
             <div className="text-start m-2 grow">
-                <h2>{entry.name}</h2>
+                <h2 className="text-white text-lg">{entry.name}</h2>
                 <h3>
                     {subtitle.map((position) => {
                         return <p className="italic" key={position}>{position}<br/></p>;
@@ -41,6 +50,15 @@ export function EntryInline({entry}: {entry: Entry}){
     </>;
 }
 
+export function EntryTopLine({entry}: {entry: Entry}){
+    return <div className="flex">
+        <img className="me-1 rounded-full aspect-1/1 object-cover h-12" src={entry.imageUrl}/>
+        <div className="ms-2">
+            {entry.name}
+        </div>
+    </div>;
+}
+
 export function LoadingEntryList({entryList}: {entryList: Array<Entry>}){
     if(entryList.length > 0)
         return <></>;
@@ -49,4 +67,15 @@ export function LoadingEntryList({entryList}: {entryList: Array<Entry>}){
         Loading
         <img className="inline invert mx-2" src={LoadingIcon}/>
     </div>;
+}
+
+export function ViewConnections({connections}: {connections: Array<Entry>}) {
+    return <>
+        {connections.map((connection, index) => {
+            return <>
+                <EntryInline key={connection.id} entry={connection}/>
+                {index != connections.length - 1 && <ArrowRightIcon className="inline mx-2 size-8 fill-white"/>}
+            </>
+        })}
+    </>;
 }
