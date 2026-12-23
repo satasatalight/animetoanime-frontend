@@ -1,54 +1,37 @@
-export class DailyData {
-    name: string = "Loading Game..";
-    anime1: Anime = placeHolderAnime;
-    anime2: Anime = placeHolderAnime;
-    shortestPath: Array<Anime> = [];
-
-    constructor(name: string, anime1: Anime, anime2: Anime, shortestPath: Array<Anime>){
-        this.name = name;
-        this.anime1 = anime1;
-        this.anime2 = anime2;
-        this.shortestPath = shortestPath;
-    }
-}
-
-export class Entry {
-    name!: string;
-    imageUrl!: string;
+export class EntrySummary {
     id!: number;
+    name!: string;
+    imageUrl!: string
 
-    constructor(name: string, imageUrl: string, id: number){
-        this.name = name;
-        this.imageUrl = imageUrl;
+    constructor(id, name, url) {
         this.id = id;
+        this.name = name;
+        this.imageUrl = url;
     }
 }
 
-export class Anime extends Entry{
-    role!: Array<string>;
+export class AnimeSummary extends EntrySummary { 
+}
 
-    constructor(name: string, imageUrl: string, id: number, role: Array<string>){
-        super(name, imageUrl, id);
-        this.role = role;
+export class StaffSummary extends EntrySummary {
+    isVoiceActor!: boolean;
+
+    constructor (id, name, url, isVA) {
+        super(id, name, url);
+        this.isVoiceActor = isVA;
     }
 }
 
-export class Staff extends Entry{
-    positions!: Array<string>;
-
-    constructor(name: string, imageUrl: string, id: number, positions: Array<string>){
-        super(name, imageUrl, id);
-        this.positions = positions;
-    }
+export class AnimeRoles {
+    roles!: Array<string>;
 }
 
-export class VoiceActor extends Staff{
-    characters!: Array<Character>
+export class StaffCredits {
+    credits!: Array<string>;
+}
 
-    constructor(name: string, imageUrl: string, id: number, positions: Array<string>, characters: Array<Character>){
-        super(name, imageUrl, id, positions);
-        this.characters = characters;
-    }
+export class VACharacters {
+    characters!: Array<Character>;
 }
 
 class Character {
@@ -61,9 +44,22 @@ class Character {
     }
 }
 
-export const placeHolderAnime: Anime = {
+export const placeholderEntry: EntrySummary = {
     name: "Loading...",
     imageUrl: "https://cdn.myanimelist.net/r/42x62/images/questionmark_23.gif",
     id: -1,
-    role: []
+}
+
+export class DailyDataSummary {
+    name: string = "Loading Game..";
+    anime1: AnimeSummary = placeholderEntry;
+    anime2: AnimeSummary = placeholderEntry;
+    shortestPath: Array<EntrySummary> = [];
+
+    constructor(name: string, anime1: AnimeSummary, anime2: AnimeSummary, shortestPath: Array<EntrySummary>){
+        this.name = name;
+        this.anime1 = anime1;
+        this.anime2 = anime2;
+        this.shortestPath = shortestPath;
+    }
 }

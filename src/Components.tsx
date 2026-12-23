@@ -1,8 +1,8 @@
 import { ArrowRightIcon } from "@heroicons/react/16/solid";
-import { Anime, Entry, Staff } from "./Types";
+import { AnimeSummary, EntrySummary, StaffSummary } from "./Types";
 import LoadingIcon from "./assets/3-dots-rotate.svg";
 
-export function EntryCard({entry} : {entry: Entry}){
+export function EntryCard({entry} : {entry: EntrySummary}){
     return (
         <div className="flex-col outline-white outline-2 outline-offset-2 bg-slate-900 rounded-lg overflow-hidden drop-shadow-lg">
             <img className="md:w-2xs" src={entry.imageUrl}/>
@@ -12,17 +12,17 @@ export function EntryCard({entry} : {entry: Entry}){
 }
 
 type ChangeEntryFunction = {
-    (newEntry: Entry): void;
+    (newEntry: EntrySummary): void;
 }
 
 export function EntryListView({entry, changeEntry}: 
-    {entry: Anime | Staff, changeEntry: ChangeEntryFunction}){
-    let subtitle: Array<string>;
+    {entry: AnimeSummary | StaffSummary, changeEntry: ChangeEntryFunction}){
+    let subtitle: Array<string> = [];
 
-    if(entry instanceof Anime)
-        subtitle = entry.role;
-    else
-        subtitle = entry.positions;
+    // if(entry instanceof AnimeSummary)
+        // subtitle = entry.role;
+    // else
+        // subtitle = entry.positions;
 
     return (
         <button 
@@ -34,6 +34,7 @@ export function EntryListView({entry, changeEntry}:
             <div className="text-start m-2 grow">
                 <h2 className="text-white text-lg">{entry.name}</h2>
                 <h3>
+                    {<LoadingEntryList entryList={subtitle}/>}
                     {subtitle.map((position) => {
                         return <p className="italic" key={position}>{position}<br/></p>;
                     })}
@@ -43,14 +44,14 @@ export function EntryListView({entry, changeEntry}:
     );
 }
 
-export function EntryInline({entry}: {entry: Entry}){
+export function EntryInline({entry}: {entry: EntrySummary}){
     return <>
         <img className="inline me-1 mb-1 rounded-full aspect-1/1 object-cover max-h-8" src={entry.imageUrl}/>
         {entry.name}
     </>;
 }
 
-export function EntryTopLine({entry}: {entry: Entry}){
+export function EntryTopLine({entry}: {entry: EntrySummary}){
     return <div className="flex">
         <img className="me-1 rounded-full aspect-1/1 object-cover h-12" src={entry.imageUrl}/>
         <div className="ms-2">
@@ -59,7 +60,7 @@ export function EntryTopLine({entry}: {entry: Entry}){
     </div>;
 }
 
-export function LoadingEntryList({entryList}: {entryList: Array<Entry>}){
+export function LoadingEntryList({entryList}: {entryList: Array<any>}){
     if(entryList.length > 0)
         return <></>;
 
@@ -69,7 +70,7 @@ export function LoadingEntryList({entryList}: {entryList: Array<Entry>}){
     </div>;
 }
 
-export function ViewConnections({connections}: {connections: Array<Entry>}) {
+export function ViewConnections({connections}: {connections: Array<EntrySummary>}) {
     return <>
         {connections.map((connection, index) => {
             return <>
