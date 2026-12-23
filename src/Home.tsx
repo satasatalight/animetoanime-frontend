@@ -17,15 +17,15 @@ export default function Home({setPage}: {setPage: React.Dispatch<SetStateAction<
     const [init, setInit] = useState(false);
 
     useEffect(() => { const a = async () => {
+        const API = import.meta.env.VITE_API_URL;
         const today = new Date();
         const d = String(today.getDate()).padStart(2, '0');
         const m = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
         const y = today.getFullYear();
 
-        const response = await axios.get(`http://localhost:8080/daily`, {
+        const response = await axios.get(`${API}/daily`, {
             params: {date: `${y}-${m}-${d}`}
         });
-        // const response = await axios.get(`https://anime-to-anime-backend-60b3af0c7546.herokuapp.com/getDailyGame?date=2026-12-19`);
 
         if(response != null){
             const data = await response.data;

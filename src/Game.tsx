@@ -119,16 +119,9 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
 }
 
 async function getEntryList(entry: (AnimeSummary | StaffSummary)){
-    let endpoint: string;
+    const API = import.meta.env.VITE_API_URL;
     let isStaff = (entry instanceof StaffSummary) ? true : false;
-
-    // get correct endpoint for entry type
-    if(isStaff)
-        endpoint = "http://localhost:8080/anime/list";
-        // endpoint = "https://anime-to-anime-backend-60b3af0c7546.herokuapp.com/getStaffAnime?id=";
-    else 
-        endpoint = "http://localhost:8080/staff/list";
-        // endpoint = "https://anime-to-anime-backend-60b3af0c7546.herokuapp.com/getAnimeStaff?id=";
+    let endpoint: string = (isStaff) ? `${API}/anime/list` : `${API}/staff/list`;
 
     const response = await axios.get(endpoint, {params: {id: entry.id}});
     const data = await response.data;
