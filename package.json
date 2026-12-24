@@ -17,6 +17,7 @@
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-intersection-observer": "^11.0.1",
+    "retry-axios": "^4.0.4",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
