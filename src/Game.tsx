@@ -111,7 +111,7 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
             <LoadingEntryList entryList={entryList}/>
             <div className="grid grid-row gap-y-4 w-full pb-10">
                 {filteredEntryList.map((next : AnimeSummary | StaffSummary) => {
-                    return <EntryListView key={next.id} entry={next} changeEntry={changeEntry}/>
+                    return <EntryListView key={next.id} entry={next} changeEntry={changeEntry} sourceId={currentEntry.current.id}/>
                 })}
             </div>
         </div>
