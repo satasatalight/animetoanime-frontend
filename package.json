@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "VITE_API_URL=http://localhost:8080 vite",
-    "build": "VITE_API_URL=https://anime-to-anime-backend-60b3af0c7546.herokuapp.com tsc -b && vite build",
+    "build": "tsc -b && VITE_API_URL=https://anime-to-anime-backend-60b3af0c7546.herokuapp.com vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },

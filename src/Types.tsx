@@ -3,7 +3,7 @@ export class EntrySummary {
     name!: string;
     imageUrl!: string
 
-    constructor(id, name, url) {
+    constructor(id: number, name: string, url: string) {
         this.id = id;
         this.name = name;
         this.imageUrl = url;
@@ -16,7 +16,7 @@ export class AnimeSummary extends EntrySummary {
 export class StaffSummary extends EntrySummary {
     isVoiceActor!: boolean;
 
-    constructor (id, name, url, isVA) {
+    constructor (id: number, name: string, url: string, isVA: boolean) {
         super(id, name, url);
         this.isVoiceActor = isVA;
     }

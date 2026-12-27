@@ -111,7 +111,10 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
             <LoadingEntryList entryList={entryList}/>
             <div className="grid grid-row gap-y-4 w-full pb-10">
                 {filteredEntryList.map((next : AnimeSummary | StaffSummary) => {
-                    return <EntryListView key={next.id} entry={next} changeEntry={changeEntry} sourceId={currentEntry.current.id}/>
+                    if (currentEntry.current)
+                        return <EntryListView key={next.id} entry={next} changeEntry={changeEntry} sourceId={currentEntry.current.id}/>;
+                    else 
+                        return <></>;
                 })}
             </div>
         </div>
@@ -120,8 +123,8 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
 
 async function getEntryList(entry: (AnimeSummary | StaffSummary)){
     const API = import.meta.env.VITE_API_URL;
-    let isStaff = (entry instanceof StaffSummary) ? true : false;
-    let endpoint: string = (isStaff) ? `${API}/anime/list` : `${API}/staff/list`;
+    const isStaff = (entry instanceof StaffSummary) ? true : false;
+    const endpoint: string = (isStaff) ? `${API}/anime/list` : `${API}/staff/list`;
 
     const response = await axios.get(endpoint, {params: {id: entry.id}});
     const data = await response.data;
