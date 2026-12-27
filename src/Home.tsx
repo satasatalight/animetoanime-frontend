@@ -1,37 +1,39 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { EntryCard } from "./Components";
 import Game from "./Game";
-import { Anime, DailyData, placeHolderAnime } from "./Types";
+import { AnimeSummary, DailyDataSummary, placeholderEntry } from "./Types";
 import axios from "axios";
 import { ArrowRightIcon } from "@heroicons/react/16/solid";
 
 export default function Home({setPage}: {setPage: React.Dispatch<SetStateAction<React.JSX.Element>>}){
     // initialize and type placeholder daily data
-    const [start, setStart] = useState(placeHolderAnime);
-    const [end, setEnd] = useState(placeHolderAnime);
+    const [start, setStart] = useState(placeholderEntry);
+    const [end, setEnd] = useState(placeholderEntry);
 
     const [dailyData, setDailyData]: 
-        [dailyData: DailyData, setDailyData: Dispatch<DailyData>] = 
-        useState(new DailyData("Loading Game...", start, end, []));
+        [dailyData: DailyDataSummary, setDailyData: Dispatch<DailyDataSummary>] = 
+        useState(new DailyDataSummary("Loading Game...", start, end, []));
     
     const [init, setInit] = useState(false);
 
     useEffect(() => { const a = async () => {
+        const API = import.meta.env.VITE_API_URL;
         const today = new Date();
         const d = String(today.getDate()).padStart(2, '0');
         const m = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
         const y = today.getFullYear();
 
-        //const response = await fetch(`http://localhost:8080/getDailyGame?date=${y}-${m}-${d}`);
-        const response = await axios.get(`https://anime-to-anime-backend-60b3af0c7546.herokuapp.com/getDailyGame?date=${y}-${m}-${d}`);
+        const response = await axios.get(`${API}/daily`, {
+            params: {date: `${y}-${m}-${d}`}
+        });
 
         if(response != null){
             const data = await response.data;
 
-            setStart(new Anime(data.anime1.name, data.anime1.imageUrl, data.anime1.id, data.anime1.role));
-            setEnd(new Anime(data.anime2.name, data.anime2.imageUrl, data.anime2.id, data.anime2.role));
+            setStart(new AnimeSummary(data.anime1.id, data.anime1.name, data.anime1.imageUrl));
+            setEnd(new AnimeSummary(data.anime2.id, data.anime2.name, data.anime2.imageUrl));
 
-            setDailyData(new DailyData(data.name, start, end, data.shortestPath));
+            setDailyData(new DailyDataSummary(data.name, start, end, data.shortestPath));
             setInit(true);
         }
     }; a();}, []);

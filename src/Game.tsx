@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Anime, Entry, Staff, VoiceActor } from "./Types";
+import { AnimeSummary, EntrySummary, StaffSummary } from "./Types";
 import { EntryListView, EntryTopLine, LoadingEntryList, ViewConnections } from "./Components";
 import Win from "./Win";
 import confetti from "canvas-confetti";
@@ -7,19 +7,19 @@ import axios from "axios";
 import { ArrowRightIcon } from "@heroicons/react/16/solid";
 
 export default function Game({initStart, initEnd, setPage, shortestPath}: 
-    {initStart: Anime, initEnd: Anime, setPage: React.Dispatch<React.SetStateAction<React.JSX.Element>>, shortestPath: Array<Anime | Staff>}){
+    {initStart: AnimeSummary, initEnd: AnimeSummary, setPage: React.Dispatch<React.SetStateAction<React.JSX.Element>>, shortestPath: Array<AnimeSummary | StaffSummary>}){
     // current entry
-    const currentEntry = useRef<Entry>(null);
+    const currentEntry = useRef<EntrySummary>(null);
 
     // current start and end points
     const [start, setStart] = useState(initStart);
     const [end, setEnd] = useState(initEnd);
 
     // list of user-made connections to final entry
-    const [connections, setConnections] = useState<Array<Entry>>([]);
+    const [connections, setConnections] = useState<Array<EntrySummary>>([]);
 
     // list of entries pulled from api
-    const [entryList, setEntryList] = useState<Array<Anime | Staff | VoiceActor>>([]);
+    const [entryList, setEntryList] = useState<Array<AnimeSummary | StaffSummary>>([]);
     
     // user search value
     const [searchVal, setSearchVal] = useState("");
@@ -27,16 +27,16 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
     // create filtered list
     const filteredEntryList = useMemo(() => {
         // search filter functions
-        const arrayIncludes = (element: string) => 
-            element.toLowerCase().includes(searchVal.toLowerCase());
+        // const arrayIncludes = (element: string) => 
+            // element.toLowerCase().includes(searchVal.toLowerCase());
 
-        const searchFilter = (entry : Anime | Staff) => {
+        const searchFilter = (entry : AnimeSummary | StaffSummary) => {
             if(entry.name.toLowerCase().includes(searchVal.toLowerCase()))
                 return true;
-            if(entry instanceof Anime)
-                return entry.role.some(arrayIncludes);
-            else
-                return entry.positions.some(arrayIncludes);
+            // if(entry instanceof AnimeSummary)
+                // return entry.role.some(arrayIncludes);
+            // else
+                // return entry.positions.some(arrayIncludes);
         }
 
         // return filtered entry list
@@ -67,11 +67,11 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
     }
 
     // call api and update connections on new entry
-    function changeEntry(newEntry: Entry) {
+    function changeEntry(newEntry: EntrySummary) {
         currentEntry.current = newEntry;
         setEntryList([]);
-        setConnections((c: Array<Entry>) => [...c, newEntry]);
-        getEntryList(newEntry as (Anime | Staff)).then((res) => {
+        setConnections((c: Array<EntrySummary>) => [...c, newEntry]);
+        getEntryList(newEntry as (AnimeSummary | StaffSummary)).then((res) => {
             setEntryList(res);
         });
     }
@@ -110,49 +110,38 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
         <div className="px-2 pt-5">
             <LoadingEntryList entryList={entryList}/>
             <div className="grid grid-row gap-y-4 w-full pb-10">
-                {filteredEntryList.map((next : Anime | Staff | VoiceActor) => {
-                    return <EntryListView key={next.id} entry={next} changeEntry={changeEntry}/>
+                {filteredEntryList.map((next : AnimeSummary | StaffSummary) => {
+                    if (currentEntry.current)
+                        return <EntryListView key={next.id} entry={next} changeEntry={changeEntry} sourceId={currentEntry.current.id}/>;
+                    else 
+                        return <></>;
                 })}
             </div>
         </div>
     </div>;
 }
 
-async function getEntryList(entry: (Anime | Staff)){
-    let endpoint;
+async function getEntryList(entry: (AnimeSummary | StaffSummary)){
+    const API = import.meta.env.VITE_API_URL;
+    const isStaff = (entry instanceof StaffSummary) ? true : false;
+    const endpoint: string = (isStaff) ? `${API}/anime/list` : `${API}/staff/list`;
 
-    // get correct endpoint for entry type
-    if(entry instanceof Staff)
-        //endpoint = "http://localhost:8080/getStaffAnime?id=";
-        endpoint = "https://anime-to-anime-backend-60b3af0c7546.herokuapp.com/getStaffAnime?id=";
-    else 
-        //endpoint = "http://localhost:8080/getAnimeStaff?id=";
-        endpoint = "https://anime-to-anime-backend-60b3af0c7546.herokuapp.com/getAnimeStaff?id=";
-
-    const response = await axios.get(endpoint + entry.id);
+    const response = await axios.get(endpoint, {params: {id: entry.id}});
     const data = await response.data;
-    const list: Array<Anime | Staff | VoiceActor> = []
+    const list: Array<AnimeSummary | StaffSummary> = []
 
     // properly cast each list object to their respective class for correct type guarding
     for(const [_key, v] of Object.entries(data)){
-        if('characters' in (v as object)){
-            const value: VoiceActor = v as VoiceActor;
-            list.push(new VoiceActor(
-                value.name, value.imageUrl, value.id, value.positions, value.characters
+        if (isStaff) {
+            const value: AnimeSummary = v as AnimeSummary;
+            list.push(new AnimeSummary(
+                value.id, value.name, value.imageUrl
             ));
         }
-
-        else if('positions' in (v as object)){
-            const value: Staff = v as Staff;
-            list.push(new Staff(
-                value.name, value.imageUrl, value.id, value.positions 
-            ));
-        }
-        
         else {
-            const value: Anime = v as Anime;
-            list.push(new Anime(
-                value.name, value.imageUrl, value.id, value.role
+            const value: StaffSummary = v as StaffSummary;
+            list.push(new StaffSummary(
+                value.id, value.name, value.imageUrl, value.isVoiceActor
             ));
         }
     }

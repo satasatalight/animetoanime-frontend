@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { ViewConnections } from "./Components";
-import type { Anime, Entry, Staff } from "./Types";
+import type { AnimeSummary, EntrySummary, StaffSummary } from "./Types";
 import { ChevronDownIcon, ClipboardDocumentCheckIcon, ClipboardDocumentIcon, LinkIcon } from "@heroicons/react/16/solid";
 
 export default function Win({connections, shortestPath}: 
-    {connections: Array<Entry>, shortestPath: Array<Anime | Staff>}){
+    {connections: Array<EntrySummary>, shortestPath: Array<AnimeSummary | StaffSummary>}){
     const [shortestPathSuffix, setShortestPathSuffix] = useState("hidden");
     const [copyIcon, setCopyIcon] = useState(<ClipboardDocumentIcon className="inline size-6 me-1 mb-1"/>);
     
@@ -43,7 +43,7 @@ export default function Win({connections, shortestPath}:
     </div>;
 }
 
-function copyToClipboard(connections: Array<Entry>, setIcon: React.Dispatch<React.JSX.Element>){
+function copyToClipboard(connections: Array<EntrySummary>, setIcon: React.Dispatch<React.JSX.Element>){
     let copy = "";
 
     copy += `I completed today's Anime to Anime in ${connections.length - 1} connections!\n\n`;

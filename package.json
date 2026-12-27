@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "VITE_API_URL=http://localhost:8080 vite",
+    "build": "tsc -b && VITE_API_URL=https://anime-to-anime-backend-60b3af0c7546.herokuapp.com vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -16,12 +16,14 @@
     "canvas-confetti": "^1.9.4",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
+    "react-intersection-observer": "^11.0.1",
+    "retry-axios": "^4.0.4",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/canvas-confetti": "^1.9.0",
-    "@types/node": "^24.12.3",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
