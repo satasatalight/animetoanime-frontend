@@ -54,7 +54,6 @@ async function getSubtitle(entry: AnimeSummary | StaffSummary, sourceId: number)
     const endpoint = (isStaff) ? `${API}/staff/credits` : `${API}/anime/roles`;
     try {
         const data = (await axios.get(endpoint, {params: {entryId: entry.id, sourceId: sourceId}})).data;
-        console.log((isStaff) ? data.credits : data.roles);
         return (isStaff) ? data.credits : data.roles;
     }
     catch {
