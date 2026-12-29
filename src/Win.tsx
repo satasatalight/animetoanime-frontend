@@ -21,8 +21,8 @@ export default function Win({
   );
 
   return (
-    <div className="bg-black/75 p-5 rounded-3xl mx-3">
-      <p className="py-2 max-w-lg leading-11 max-h-100 md:max-h-50 overflow-scroll">
+    <div className="bg-black/75 p-5 rounded-3xl m-auto w-2xl">
+      <p className="py-2 leading-11 max-h-100 md:max-h-50 overflow-scroll">
         <ViewConnections connections={connections} />
       </p>
 
@@ -50,7 +50,7 @@ export default function Win({
           Show Shortest Path:
           <ChevronDownIcon className="inline size-6 rotate-0 group-hover:rotate-180 transition-all duration-750" />
         </button>
-        <div className={`max-w-lg leading-11 ${shortestPathSuffix}`}>
+        <div className={`leading-11 ${shortestPathSuffix}`}>
           <LinkIcon className="inline size-6 mb-1" /> Length:{" "}
           {shortestPath.length - 1}
           <hr className="py-2" />

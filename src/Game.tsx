@@ -98,7 +98,7 @@ export default function Game({
   useEffect(() => changeEntry(initStart), []);
 
   return (
-    <div className="h-screen overflow-scroll max-w-3xl md:w-full w-sm scrollbar-none">
+    <div className="h-screen overflow-scroll w-full scrollbar-none">
       <h2 className="h-auto pt-6 px-2 text-start content-center grid grid-cols-3">
         <EntryTopLine entry={start} />
         <div className="m-auto grow">

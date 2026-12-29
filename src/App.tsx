@@ -6,7 +6,7 @@ function App() {
 
   return (
     <section className="flex justify-center flex-col bg-linear-to-t from-slate-950 to-slate-900 h-dvh">
-      <div className="max-w-5xl place-self-center">{page}</div>
+      <div className="place-self-center w-4xl">{page}</div>
     </section>
   );
 }

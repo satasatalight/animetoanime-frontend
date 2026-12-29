@@ -70,7 +70,7 @@ export default function Home({
   }
 
   const page = 
-    <div className="animate-in fade-in animate-forwards duration-1000">
+    <div className="animate-in blur-in animate-forwards duration-300 m-auto">
       <h1 className="text-5xl">Anime to Anime</h1>
       <h3 className="mx-5 mt-3 text-lg text-text-secondary">
         Find the shortest path between these two anime via their staff and voice
@@ -105,11 +105,9 @@ export default function Home({
       </button>
     </div>
 
-  const loading = <div>
-    <img className="inline invert mx-2 size-40" src={LoadingIcon} />
-  </div>
+  const loading = <img className="inline invert mx-2 size-40" src={LoadingIcon} />
 
-  let home = (start == placeholderEntry) ? loading : page;
+  let home = (init) ? page : loading;
 
   return home;
 }
