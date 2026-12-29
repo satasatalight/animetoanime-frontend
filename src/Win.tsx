@@ -8,7 +8,7 @@ export default function Win({connections, shortestPath}:
     const [shortestPathSuffix, setShortestPathSuffix] = useState("hidden");
     const [copyIcon, setCopyIcon] = useState(<ClipboardDocumentIcon className="inline size-6 me-1 mb-1"/>);
     
-    return <div className="text-white bg-black/75 p-5 rounded-3xl mx-3">
+    return <div className="bg-black/75 p-5 rounded-3xl mx-3">
         <p className="py-2 max-w-lg leading-11 max-h-100 md:max-h-50 overflow-scroll">
             <ViewConnections connections={connections}/>
         </p>
@@ -20,7 +20,7 @@ export default function Win({connections, shortestPath}:
         </h1>
 
         <button 
-            className="mx-auto rounded-md bg-teal-500 px-4 py-3 text-white hover:bg-teal-400 w-3xs text-center my-3 cursor-pointer"
+            className="mx-auto rounded-md bg-teal-500 px-4 py-3 hover:bg-teal-400 w-3xs text-center my-3 cursor-pointer"
             onClick={() => copyToClipboard(connections, setCopyIcon)}
         >
             {copyIcon}

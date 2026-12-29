@@ -36,8 +36,8 @@ export function EntryListView({entry, changeEntry, sourceId}:
         >
             <img className="h-full object-cover aspect-7/10" src={entry.imageUrl}/>
             <div className="text-start m-2 grow">
-                <h2 className="text-white text-lg">{entry.name}</h2>
-                <h3>
+                <h2 className="text-lg">{entry.name}</h2>
+                <h3 className="text-text-secondary">
                     {<LoadingEntryList entryList={subtitle}/>}
                     {subtitle.map((position) => {
                         return <p className="italic" key={position}>{position}<br/></p>;
@@ -81,7 +81,7 @@ export function LoadingEntryList({entryList}: {entryList: Array<any>}){
     if(entryList.length > 0)
         return <></>;
 
-    return <div className="text-white">
+    return <div>
         Loading
         <img className="inline invert mx-2" src={LoadingIcon}/>
     </div>;

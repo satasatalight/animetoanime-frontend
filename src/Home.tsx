@@ -48,8 +48,8 @@ export default function Home({setPage}: {setPage: React.Dispatch<SetStateAction<
 
     return (
         <>
-            <h1 className='text-white text-5xl'>Anime to Anime</h1>
-            <h3 className="mx-5 mt-3 text-lg">Find the shortest path between these two anime via their staff and voice actors</h3>
+            <h1 className='text-5xl'>Anime to Anime</h1>
+            <h3 className="mx-5 mt-3 text-lg text-text-secondary">Find the shortest path between these two anime via their staff and voice actors</h3>
             <div className='grid grid-cols-3 pt-8 pb-5 mx-5 md:mx-20'>
                 <EntryCard entry={start}/>
                 <div className='align-middle my-auto cursor-pointer rotate-0 hover:rotate-180 transition-all duration-750' onClick={swapAnime}>
@@ -64,7 +64,7 @@ export default function Home({setPage}: {setPage: React.Dispatch<SetStateAction<
                         setPage(<Game initStart={start} initEnd={end}
                             setPage={setPage} shortestPath={dailyData.shortestPath}/>);
                 }} 
-                className='mx-auto rounded-md bg-teal-500 px-4 py-3 text-white hover:bg-teal-400 w-3xs text-center mt-5 cursor-pointer'
+                className='mx-auto rounded-md bg-teal-500 px-4 py-3 hover:bg-teal-400 w-3xs text-center mt-5 cursor-pointer'
             >
                 {(init) ? "Play Daily Game" : "Loading..."}
             </button>

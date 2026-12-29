@@ -80,7 +80,7 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
     useEffect(() => changeEntry(initStart), []);
 
     return <div className="h-screen overflow-scroll max-w-3xl md:w-full w-sm scrollbar-none">
-        <h2 className="h-auto pt-6 px-2 text-white text-start content-center grid grid-cols-3">
+        <h2 className="h-auto pt-6 px-2 text-start content-center grid grid-cols-3">
             <EntryTopLine entry={start}/>
             <div className="m-auto grow">
                 <ArrowRightIcon 
@@ -91,7 +91,7 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
             <EntryTopLine entry={end}/>
         </h2>
 
-        <div className="text-start mx-2 mt-7 text-white sticky top-0 bg-black/75 rounded-lg p-2 z-1">
+        <div className="text-start mx-2 mt-7 sticky top-0 bg-black/75 rounded-lg p-2 z-1">
             <p className="pb-3 px-2 max-h-30 overflow-scroll">
                 <ViewConnections connections={connections}/>
             </p>
