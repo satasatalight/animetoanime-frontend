@@ -7,6 +7,7 @@
     "dev": "VITE_API_URL=http://localhost:8080 vite",
     "build": "tsc -b && VITE_API_URL=https://anime-to-anime-backend-60b3af0c7546.herokuapp.com vite build",
     "lint": "eslint .",
+    "format": "prettier .",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -31,6 +32,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
+    "prettier": "^3.10.3",
     "tw-animate-css": "^1.5.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
