@@ -96,7 +96,7 @@ export default function Game({initStart, initEnd, setPage, shortestPath}:
                 <ViewConnections connections={connections}/>
             </p>
 
-            <hr className="mx-2"/>
+            <hr className=""/>
 
             <div className="flex place-self-center justify-center">
                 <input 

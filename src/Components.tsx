@@ -7,9 +7,9 @@ import { useOnInView } from "react-intersection-observer";
 
 export function EntryCard({entry} : {entry: EntrySummary}){
     return (
-        <div className="flex flex-col outline-white outline-2 outline-offset-2 bg-slate-900 rounded-lg overflow-hidden drop-shadow-lg">
+        <div className="flex flex-col bg-slate-800 rounded-xl overflow-hidden drop-shadow-lg">
             <img className="md:w-2xs aspect-7/10" src={entry.imageUrl}/>
-            <div className="mt-1 mb-2 text-white grow place-content-center">{entry.name}</div>
+            <div className="mt-2 mb-3 mx-2 text-white grow place-content-center">{entry.name}</div>
         </div>
     );
 }
@@ -30,7 +30,7 @@ export function EntryListView({entry, changeEntry, sourceId}:
     return (
         <button 
             type="button" 
-            className="flex h-40 w-full overflow-hidden outline-white outline-2 outline-offset-2 bg-slate-900 hover:bg-slate-600 rounded-lg cursor-pointer hover:drop-shadow-md/75 drop-shadow-white" 
+            className="flex h-40 w-full overflow-hidden bg-slate-900 hover:bg-slate-700 rounded-lg cursor-pointer hover:drop-shadow-md/25 drop-shadow-white" 
             onClick={() => changeEntry(entry)}
             ref={onView}
         >
