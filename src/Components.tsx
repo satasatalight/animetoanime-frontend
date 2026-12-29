@@ -7,9 +7,9 @@ import { useOnInView } from "react-intersection-observer";
 
 export function EntryCard({entry} : {entry: EntrySummary}){
     return (
-        <div className="flex-col outline-white outline-2 outline-offset-2 bg-slate-900 rounded-lg overflow-hidden drop-shadow-lg">
-            <img className="md:w-2xs" src={entry.imageUrl}/>
-            <h4 className="my-1">{entry.name}</h4>
+        <div className="flex flex-col outline-white outline-2 outline-offset-2 bg-slate-900 rounded-lg overflow-hidden drop-shadow-lg">
+            <img className="md:w-2xs aspect-7/10" src={entry.imageUrl}/>
+            <div className="mt-1 mb-2 text-white grow place-content-center">{entry.name}</div>
         </div>
     );
 }
@@ -34,7 +34,7 @@ export function EntryListView({entry, changeEntry, sourceId}:
             onClick={() => changeEntry(entry)}
             ref={onView}
         >
-            <img className="h-full min-h-full w-30 object-cover" src={entry.imageUrl}/>
+            <img className="h-full object-cover aspect-7/10" src={entry.imageUrl}/>
             <div className="text-start m-2 grow">
                 <h2 className="text-white text-lg">{entry.name}</h2>
                 <h3>
@@ -63,7 +63,7 @@ async function getSubtitle(entry: AnimeSummary | StaffSummary, sourceId: number)
 
 export function EntryInline({entry}: {entry: EntrySummary}){
     return <>
-        <img className="inline me-1 mb-1 rounded-full aspect-1/1 object-cover max-h-8" src={entry.imageUrl}/>
+        <img className="inline me-1 mb-1 rounded-full aspect-1/1 object-cover h-8" src={entry.imageUrl}/>
         {entry.name}
     </>;
 }
