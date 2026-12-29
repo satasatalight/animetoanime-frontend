@@ -30,18 +30,31 @@ export function EntryListView({
   sourceId: number;
 }) {
   const [subtitle, setSubtitle] = useState([]);
+  const [isInView, setIsInView] = useState(false);
   const onView = useOnInView((inView) => {
-    if (inView && subtitle.length == 0)
-      getSubtitle(entry, sourceId).then((array) => {
-        setSubtitle(array);
-      });
-  });
+    if (inView) {
+        // call API for subtitle
+        if (subtitle.length == 0) {
+            getSubtitle(entry, sourceId).then((array) => {
+                setSubtitle(array);
+            });
+        }
+        setIsInView(true);
+    }
+    else {
+        setIsInView(false);
+    }
+  }, {threshold: 0.1});
 
   return (
     <button
       type="button"
-      className="flex h-40 w-full overflow-hidden bg-slate-900 hover:bg-slate-700 rounded-lg cursor-pointer hover:drop-shadow-md/25 drop-shadow-white"
+      className="flex h-40 w-full overflow-hidden bg-slate-900 rounded-lg cursor-pointer drop-shadow-white 
+        hover:drop-shadow-md/25 hover:bg-slate-700 duration-350
+        data-[inView=false]:animate-out data-[inView=false]:blur-out  
+        data-[inView=true]:animate-in data-[inView=true]:blur-in-10"
       onClick={() => changeEntry(entry)}
+      data-inView={isInView}
       ref={onView}
     >
       <img className="h-full object-cover aspect-7/10" src={entry.imageUrl} />
