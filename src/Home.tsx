@@ -4,6 +4,7 @@ import Game from "./Game";
 import { AnimeSummary, DailyDataSummary, placeholderEntry } from "./Types";
 import axios from "axios";
 import { ArrowRightIcon } from "@heroicons/react/16/solid";
+import LoadingIcon from "./assets/3-dots-rotate.svg";
 
 export default function Home({
   setPage,
@@ -68,8 +69,8 @@ export default function Home({
     setEnd(tempStart);
   }
 
-  return (
-    <>
+  const page = 
+    <div className="animate-in fade-in animate-forwards duration-1000">
       <h1 className="text-5xl">Anime to Anime</h1>
       <h3 className="mx-5 mt-3 text-lg text-text-secondary">
         Find the shortest path between these two anime via their staff and voice
@@ -102,6 +103,13 @@ export default function Home({
       >
         {init ? "Play Daily Game" : "Loading..."}
       </button>
-    </>
-  );
+    </div>
+
+  const loading = <div>
+    <img className="inline invert mx-2 size-40" src={LoadingIcon} />
+  </div>
+
+  let home = (start == placeholderEntry) ? loading : page;
+
+  return home;
 }
