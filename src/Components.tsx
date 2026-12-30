@@ -8,7 +8,10 @@ import { useOnInView } from "react-intersection-observer";
 export function EntryCard({ entry }: { entry: EntrySummary }) {
   return (
     <div className="flex flex-col bg-slate-800 rounded-xl overflow-hidden drop-shadow-lg w-35 sm:w-auto">
-      <img className="aspect-9/10 object-cover sm:aspect-7/10" src={entry.imageUrl} />
+      <img
+        className="aspect-9/10 object-cover sm:aspect-7/10"
+        src={entry.imageUrl}
+      />
       <div className="mt-2 mb-3 mx-2 text-white grow place-content-center">
         {entry.name}
       </div>
@@ -31,20 +34,22 @@ export function EntryListView({
 }) {
   const [subtitle, setSubtitle] = useState([]);
   const [isInView, setIsInView] = useState(false);
-  const onView = useOnInView((inView) => {
-    if (inView) {
+  const onView = useOnInView(
+    (inView) => {
+      if (inView) {
         // call API for subtitle
         if (subtitle.length == 0) {
-            getSubtitle(entry, sourceId).then((array) => {
-                setSubtitle(array);
-            });
+          getSubtitle(entry, sourceId).then((array) => {
+            setSubtitle(array);
+          });
         }
         setIsInView(true);
-    }
-    else {
+      } else {
         setIsInView(false);
-    }
-  }, {threshold: 0.1});
+      }
+    },
+    { threshold: 0.1 },
+  );
 
   return (
     <button

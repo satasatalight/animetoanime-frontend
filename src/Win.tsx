@@ -74,8 +74,7 @@ function copyToClipboard(
   if (connections.length < 6) {
     for (let i = 0; i < connections.length - 1; i++)
       copy += cutOffString(connections[i].name) + " ➡️ ";
-  }
-  else {
+  } else {
     copy += cutOffString(connections[0].name) + " ➡️ ";
     copy += cutOffString(connections[1].name) + " ➡️ ";
     copy += cutOffString(connections[2].name) + " ➡️ ";

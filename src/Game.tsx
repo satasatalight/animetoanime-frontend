@@ -101,7 +101,7 @@ export default function Game({
     <div className="h-screen overflow-scroll w-full lg:w-full sm:w-xl mx-auto scrollbar-none">
       <h2 className="h-auto pt-6 px-9 sm:px-2 text-start items-center place-content-between grid sm:grid-cols-3">
         <div className="flex justify-center sm:justify-start">
-            <EntryTopLine entry={start} />
+          <EntryTopLine entry={start} />
         </div>
         <div className="m-auto grow py-3 sm:py-0">
           <ArrowRightIcon
@@ -110,7 +110,7 @@ export default function Game({
           />
         </div>
         <div className="flex justify-center sm:justify-end">
-            <EntryTopLine entry={end} />
+          <EntryTopLine entry={end} />
         </div>
       </h2>
 

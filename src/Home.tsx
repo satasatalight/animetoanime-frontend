@@ -69,7 +69,7 @@ export default function Home({
     setEnd(tempStart);
   }
 
-  const page = 
+  const page = (
     <div className="animate-in blur-in animate-forwards duration-300 m-auto">
       <h1 className="pt-15 text-2xl sm:text-5xl">Anime to Anime</h1>
       <h3 className="mx-5 mt-3 sm:text-lg text-text-secondary">
@@ -104,10 +104,13 @@ export default function Home({
         {init ? "Play Daily Game" : "Loading..."}
       </button>
     </div>
+  );
 
-  const loading = <img className="inline invert mx-2 size-40" src={LoadingIcon} />
+  const loading = (
+    <img className="inline invert mx-2 size-40" src={LoadingIcon} />
+  );
 
-  let home = (init) ? page : loading;
+  const home = init ? page : loading;
 
   return home;
 }
