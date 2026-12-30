@@ -1,7 +1,7 @@
 name: update-satasite
 env:
   EVENT: build-animetoanime
-on: 
+on:
   workflow_dispatch:
   push:
     branches:
