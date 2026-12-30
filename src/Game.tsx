@@ -99,15 +99,19 @@ export default function Game({
 
   return (
     <div className="h-screen overflow-scroll w-full scrollbar-none">
-      <h2 className="h-auto pt-6 px-2 text-start content-center grid grid-cols-3">
-        <EntryTopLine entry={start} />
+      <h2 className="h-auto pt-6 px-2 text-start items-center place-content-between grid grid-cols-3">
+        <div className="flex justify-start">
+            <EntryTopLine entry={start} />
+        </div>
         <div className="m-auto grow">
           <ArrowRightIcon
             className="size-8 fill-white text-center cursor-pointer rotate-0 hover:rotate-180 transition-all duration-750"
             onClick={swapAnime}
           />
         </div>
-        <EntryTopLine entry={end} />
+        <div className="flex justify-end">
+            <EntryTopLine entry={end} />
+        </div>
       </h2>
 
       <div className="text-start mx-2 mt-7 sticky top-0 bg-black/75 rounded-lg p-2 z-1">

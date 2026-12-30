@@ -111,10 +111,10 @@ export function EntryTopLine({ entry }: { entry: EntrySummary }) {
   return (
     <div className="flex">
       <img
-        className="me-1 rounded-full aspect-1/1 object-cover h-12"
+        className="me-1 rounded-full aspect-1/1 object-cover h-12 my-auto"
         src={entry.imageUrl}
       />
-      <div className="ms-2">{entry.name}</div>
+      <div className="ms-2 content-center">{entry.name}</div>
     </div>
   );
 }
