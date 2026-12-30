@@ -21,7 +21,7 @@ export default function Win({
   );
 
   return (
-    <div className="bg-black/75 p-5 rounded-3xl m-auto w-2xl">
+    <div className="bg-black/75 p-5 rounded-3xl m-auto sm:w-2xl">
       <p className="py-2 leading-11 max-h-100 md:max-h-50 overflow-scroll">
         <ViewConnections connections={connections} />
       </p>
@@ -31,7 +31,7 @@ export default function Win({
       <h1>You Made it in {connections.length - 1}!</h1>
 
       <button
-        className="mx-auto rounded-md bg-teal-500 px-4 py-3 hover:bg-teal-400 w-3xs text-center my-3 cursor-pointer"
+        className="mx-auto rounded-md bg-teal-500 px-4 py-3 hover:bg-teal-400 sm:w-3xs text-center sm:my-3 my-6 cursor-pointer"
         onClick={() => copyToClipboard(connections, setCopyIcon)}
       >
         {copyIcon}

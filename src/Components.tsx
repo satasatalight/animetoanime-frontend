@@ -7,8 +7,8 @@ import { useOnInView } from "react-intersection-observer";
 
 export function EntryCard({ entry }: { entry: EntrySummary }) {
   return (
-    <div className="flex flex-col bg-slate-800 rounded-xl overflow-hidden drop-shadow-lg">
-      <img className="md:w-2xs aspect-7/10" src={entry.imageUrl} />
+    <div className="flex flex-col bg-slate-800 rounded-xl overflow-hidden drop-shadow-lg w-35 sm:w-auto">
+      <img className="aspect-9/10 object-cover sm:aspect-7/10" src={entry.imageUrl} />
       <div className="mt-2 mb-3 mx-2 text-white grow place-content-center">
         {entry.name}
       </div>
@@ -109,9 +109,9 @@ export function EntryInline({ entry }: { entry: EntrySummary }) {
 
 export function EntryTopLine({ entry }: { entry: EntrySummary }) {
   return (
-    <div className="flex">
+    <div className="flex text-wrap truncate break-all">
       <img
-        className="me-1 rounded-full aspect-1/1 object-cover h-12 my-auto"
+        className="me-1 rounded-full aspect-1/1 object-cover h-5 sm:h-12 my-auto"
         src={entry.imageUrl}
       />
       <div className="ms-2 content-center">{entry.name}</div>

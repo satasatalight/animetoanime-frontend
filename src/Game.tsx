@@ -98,23 +98,23 @@ export default function Game({
   useEffect(() => changeEntry(initStart), []);
 
   return (
-    <div className="h-screen overflow-scroll w-full scrollbar-none">
-      <h2 className="h-auto pt-6 px-2 text-start items-center place-content-between grid grid-cols-3">
-        <div className="flex justify-start">
+    <div className="h-screen overflow-scroll w-full lg:w-full sm:w-xl mx-auto scrollbar-none">
+      <h2 className="h-auto pt-6 px-9 sm:px-2 text-start items-center place-content-between grid sm:grid-cols-3">
+        <div className="flex justify-center sm:justify-start">
             <EntryTopLine entry={start} />
         </div>
-        <div className="m-auto grow">
+        <div className="m-auto grow py-3 sm:py-0">
           <ArrowRightIcon
             className="size-8 fill-white text-center cursor-pointer rotate-0 hover:rotate-180 transition-all duration-750"
             onClick={swapAnime}
           />
         </div>
-        <div className="flex justify-end">
+        <div className="flex justify-center sm:justify-end">
             <EntryTopLine entry={end} />
         </div>
       </h2>
 
-      <div className="text-start mx-2 mt-7 sticky top-0 bg-black/75 rounded-lg p-2 z-1">
+      <div className="text-start mx-2 mt-3 sm:mt-7 sticky top-0 bg-black/75 rounded-lg p-2 z-1">
         <p className="pb-3 px-2 max-h-30 overflow-scroll">
           <ViewConnections connections={connections} />
         </p>
